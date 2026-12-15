@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Closed Deals</title>
+</head>
+<body>
+<nav class="sidebar">
+    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Glowmax International" style="width: 100%; padding: 16px; box-sizing: border-box;">
+    <a href="/dashboard">Dashboard</a>
+    <a href="/">Potential</a>
+    <a href="/active">Active</a>
+    <a href="/lapsed_rejected">Lapsed/Rejected</a>
+    <a href="/investors">Investors</a>
+    <a href="/closed">Completed</a>
+</nav>
+
+<div class="container">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="Search here..." style="width: 300px; margin-top: 0; padding: 10px; font-size: 14px;">
+        <a href="/export/closed" style="text-decoration: none;"><button type="button" style="margin-top: 0;">Download CSV</button></a>
+</div>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Register Number</th>
+        <th>Investment</th>
+        <th>%</th>
+        <th>Duration</th>
+        <th>Reference</th>
+        <th>Filer</th>
+        <th>Total Charges</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+    </tr>
+    {% for row in clients %}
+    <tr>
+        <td>{{ row[0] }}</td>
+        <td>{{ row[1] }}</td>
+        <td>{{ row[2] }}</td>
+        <td>{{ row[3] }}</td>
+        <td>{{ row[4] }}</td>
+        <td>{{ row[5] }}</td>
+        <td>{{ row[6] }}</td>
+        <td>{{ 'Yes' if row[7] else 'No' }}</td>
+        <td>{{ row[8] }}</td>
+        <td>{{ row[9] }}</td>
+        <td>{{ row[10] }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+<br>
+<a href="/">Back to Home</a>
+<script>
+function filterTable() {
+    const input = document.getElementById("searchInput").value.toLowerCase();
+    const rows = document.querySelectorAll("table tr:not(:first-child)");
+    rows.forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(input) ? "" : "none";
+    });
+}
+</script>
+</body>
+</html>

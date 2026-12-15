@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Login - Glowmax CRM</title>
+    <style>
+        /* Dynamic background injection via Flask url_for */
+        body.login-body {
+            background: linear-gradient(rgba(36, 36, 36, 0.75), rgba(36, 36, 36, 0.85)),
+                        url("{{ url_for('static', filename='img/architecture-housing-development-city-skyscraper-picjumbo-com.jpeg') }}") no-repeat center center fixed;
+            background-size: cover;
+        }
+    </style>
+</head>
+<body class="login-body">
+
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-logo">
+                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Glowmax International">
+            </div>
+            <h2>Welcome Back</h2>
+            <p style="color: #666; margin-bottom: 20px; font-size: 0.95em;">Sign in to your CRM workspace</p>
+
+            {% with messages = get_flashed_messages() %}
+              {% if messages %}
+                <div style="margin-bottom: 15px;">
+                  {% for message in messages %}
+                    <p class="flash-error" style="margin: 0;">{{ message }}</p>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            {% endwith %}
+
+            <form method="POST" class="login-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+
+                <label>Username or Email</label>
+                <input type="text" name="username" required autocomplete="username">
+
+                <label>Password</label>
+                <input type="password" name="password" required autocomplete="current-password">
+
+                <button type="submit" style="width: 100%; margin-top: 10px;">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

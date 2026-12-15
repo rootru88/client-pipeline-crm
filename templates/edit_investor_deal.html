@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Edit Investor Deal</title>
+</head>
+<body>
+<div class="container">
+    <h2>Edit Funding for {{ row[5] }}</h2>
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+        <label>Investment Amount:</label>
+        <input type="number" step="0.01" name="investment_amount" value="{{ row[0] }}" required>
+        <label>Deal %:</label>
+        <input type="number" step="0.01" name="deal_percent" value="{{ row[1] }}" required>
+        <label><input type="checkbox" name="paid_back" {{ 'checked' if row[2] }}> Paid Back</label>
+        <label>Paid Date:</label>
+        <input type="date" name="paid_date" value="{{ row[3] or '' }}">
+        <label>Total Amount Given:</label>
+        <input type="number" step="0.01" name="total_amount_given" value="{{ row[4] or '' }}">
+        <button type="submit">Save</button>
+    </form>
+    <a href="/investor">Back</a>
+</div>
+</body>
+</html>

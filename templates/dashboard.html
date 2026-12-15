@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Dashboard</title>
+</head>
+<body>
+
+<nav class="sidebar">
+    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Glowmax International" style="width: 100%; padding: 16px; box-sizing: border-box;">
+    <a href="/dashboard">Dashboard</a>
+    <a href="/">Potential</a>
+    <a href="/active">Active</a>
+    <a href="/lapsed_rejected">Lapsed/Rejected</a>
+    <a href="/investors">Investors</a>
+    <a href="/closed">Completed</a>
+</nav>
+
+<div class="container">
+    <h2>Overview</h2>
+    <div style="display:flex; gap:20px; flex-wrap:wrap;">
+        <div class="form" style="text-align:center; min-width:160px;">
+            <h3>{{ potential_count }}</h3><p>Potential</p>
+        </div>
+        <div class="form" style="text-align:center; min-width:160px;">
+            <h3>{{ active_count }}</h3><p>Active</p>
+        </div>
+        <div class="form" style="text-align:center; min-width:160px;">
+            <h3>{{ lapsed_count }}</h3><p>Lapsed/Rejected</p>
+        </div>
+        <div class="form" style="text-align:center; min-width:160px;">
+            <h3>{{ closed_count }}</h3><p>Completed</p>
+        </div>
+        <div class="form" style="text-align:center; min-width:160px;">
+            <h3>{{ total_active_investment }}</h3><p>Total Active Investment</p>
+        </div>
+        <div class="form" style="text-align:center; min-width:160px; {% if attention_count %}border: 2px solid var(--red);{% endif %}">
+            <h3>{{ attention_count }}</h3><p>Deals Needing Attention</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Client's Detail</title>
+</head>
+<body>
+    <nav class="sidebar">
+        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Glowmax International" style="width: 100%; padding: 16px; box-sizing: border-box;">
+    <a href="/dashboard">Dashboard</a>
+    <a href="/">Potential</a>
+    <a href="/active">Active</a>
+    <a href="/lapsed_rejected">Lapsed/Rejected</a>
+    <a href="/investors">Investors</a>
+    <a href="/closed">Completed</a>
+</nav>
+
+    <div class="container">
+
+    <h2>Deal Summary & Details</h2>
+
+    <div style="background-color: #f9f9f9; padding: 15px; border: 1px solid #ccc; margin-bottom: 20px;">
+        <h3>Meeting Summary</h3>
+        <p>{{ deal[13] or 'No meeting summary recorded.' }}</p>
+    </div>
+
+    <ul>
+        <li><strong>Deal ID:</strong> {{ deal[0] }}</li>
+        <li><strong>Client Name:</strong> {{ deal[1] }}</li>
+        <li><strong>Phone Number:</strong> {{ deal[2] }}</li>
+        <li><strong>Investment Amount:</strong> {{ deal[3] }}</li>
+        <li><strong>Deal Percent (%):</strong> {{ deal[4] }}</li>
+        <li><strong>Register Number:</strong> {{ deal[5] or '' }}</li>
+        <li><strong>Bank:</strong> {{ deal[6] or '' }}</li>
+        <li><strong>Account Number:</strong> {{ deal[7] or '' }}</li>
+        <li><strong>Guarantor:</strong> {{ deal[8] or '' }}</li>
+        <li><strong>Cheque Book Received:</strong> {{ 'Yes' if deal[9] == 1 else 'No' }}</li>
+        <li><strong>ATM Card:</strong> {{ 'Yes' if deal[10] == 1 else 'No' }}</li>
+        <li><strong>Start Date:</strong> {{ deal[11] or '' }}</li>
+        <li><strong>End Date:</strong> {{ deal[12] or '' }}</li>
+        <li><strong>Duration:</strong> {{ deal[14] or '' }}</li>
+        <li><strong>Account Type:</strong> {{ deal[15] or '' }}</li>
+        <li><strong>Reference:</strong> {{ deal[16] or '' }}</li>
+        <li><strong>Filer Status:</strong> {{ 'Filer' if deal[17] == 1 else 'Non-Filer' }}</li>
+        <li><strong>Status:</strong> {{ deal[18] }}</li>
+    </ul>
+
+    <br>
+    <a href="/active">Back to Active Deals</a> |
+    <a href="/edit/{{ deal[0] }}">Edit this Deal</a>
+</body>
+</html>

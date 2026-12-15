@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Potential Clients</title>
+</head>
+<body>
+
+<nav class="sidebar">
+    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Glowmax International" style="width: 100%; padding: 16px; box-sizing: border-box;">
+    <a href="/dashboard">Dashboard</a>
+    <a href="/" style="background: var(--primary-dark);">Potential</a>
+    <a href="/active">Active</a>
+    <a href="/lapsed_rejected">Lapsed/Rejected</a>
+    <a href="/investors">Investors</a>
+    <a href="/closed">Completed</a>
+</nav>
+
+<div class="container">
+    <h2>Potential Clients Management</h2>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div style="background-color: #d4edda; color: #155724; padding: 10px; margin-bottom: 15px; border: 1px solid #28a745; border-radius: 6px;">
+          {% for message in messages %}
+            <p style="margin: 0; color: #155724; font-weight: 600;">{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <!-- Workspace Layout Grid -->
+    <div class="crm-workspace">
+
+        <!-- Left Side: Add Client Form -->
+        <div class="workspace-form">
+            <h3>Add New Potential Client</h3>
+            <form method="POST" action="/add">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+
+                <label>Name:</label>
+                <input type="text" name="name" required>
+
+                <label>Phone Number:</label>
+                <input type="text" name="phone_number">
+
+                <label>Investment Amount:</label>
+                <input type="number" step="0.01" name="investment_amount">
+
+                <label>Percentage Offered:</label>
+                <input type="number" step="0.01" name="percentage_offered">
+
+                <label>Duration (days):</label>
+                <input type="number" name="duration">
+
+                <label>Filer Status:</label>
+                <select name="filer">
+                    <option value="1">Filer</option>
+                    <option value="0">Non-Filer</option>
+                </select>
+
+                <label>Account Type:</label>
+                <select name="account_type">
+                    <option value="new">New</option>
+                    <option value="old">Old</option>
+                    <option value="running">Running</option>
+                </select>
+
+                <label>Reference:</label>
+                <input type="text" name="reference_name">
+
+                <button type="submit" style="grid-column: span 2;">Add Client</button>
+            </form>
+        </div>
+
+        <!-- Right Side: Data Table & Toolbar -->
+        <div class="workspace-table">
+            <div class="toolbar" style="justify-content: space-between; margin-bottom: 16px;">
+                <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="Search potential clients..." style="width: 250px; margin-top: 0; padding: 10px;">
+                <a href="/export/potential" style="text-decoration: none;">
+                    <button type="button" style="margin-top: 0;">Download CSV</button>
+                </a>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Investment</th>
+                            <th>%</th>
+                            <th>Duration</th>
+                            <th>Type</th>
+                            <th>Reference</th>
+                            <th>Filer</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in clients %}
+                        <tr>
+                            <td>{{ row[0] }}</td>
+                            <td>{{ row[1] }}</td>
+                            <td>{{ row[2] }}</td>
+                            <td>{{ row[3] }}</td>
+                            <td>{{ row[4] }}</td>
+                            <td>{{ row[5] }}</td>
+                            <td>{{ row[6] }}</td>
+                            <td>{{ row[7] }}</td>
+                            <td>{{ 'Yes' if row[8] else 'No' }}</td>
+                            <td>{{ row[9] }}</td>
+                            <td style="white-space: nowrap;">
+                                <div style="display: flex; gap: 6px;">
+                                    <form action="/accept/{{ row[0] }}" method="POST" style="display:inline; background:none; box-shadow:none; padding:0; margin:0; max-width:none;">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                                        <button type="submit" style="padding: 6px 10px; background: var(--green); margin-top:0; font-size: 0.9em;">Accept</button>
+                                    </form>
+                                    <form action="/reject/{{ row[0] }}" method="POST" style="display:inline; background:none; box-shadow:none; padding:0; margin:0; max-width:none;">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                                        <button type="submit" style="padding: 6px 10px; background: var(--red); margin-top:0; font-size: 0.9em;">Reject</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function filterTable() {
+    const input = document.getElementById("searchInput").value.toLowerCase();
+    const rows = document.querySelectorAll("table tbody tr");
+    rows.forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(input) ? "" : "none";
+    });
+}
+</script>
+</body>
+</html>

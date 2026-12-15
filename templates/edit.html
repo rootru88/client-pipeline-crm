@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Edit Active Deal</title>
+</head>
+
+<body>
+
+<nav class="sidebar">
+    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Glowmax International" style="width: 100%; padding: 16px; box-sizing: border-box;">
+    <a href="/dashboard">Dashboard</a>
+    <a href="/">Potential</a>
+    <a href="/active">Active</a>
+    <a href="/lapsed_rejected">Lapsed/Rejected</a>
+    <a href="/investors">Investors</a>
+    <a href="/closed">Completed</a>
+</nav>
+<div class="container">
+    <h2>Edit Active Deal Record</h2>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div style="margin-bottom: 20px;">
+      {% for category, message in messages %}
+        <p class="{{ 'flash-error' if category == 'error' else 'flash-success' }}">{{ message }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+        <label>Name:</label><br>
+        <input type="text" name="name" value="{{ deal[1] }}" required><br><br>
+
+        <label>Phone Number:</label><br>
+        <input type="text" name="phone_number" value="{{ deal[2] }}" required><br><br>
+
+        <label>Investment Amount:</label><br>
+        <input type="number" step="0.01" name="investment_amount" value="{{ deal[3] }}" required><br><br>
+
+        <label>Deal Percent (%):</label><br>
+        <input type="number" step="0.01" name="deal_percent" value="{{ deal[4] }}" required><br><br>
+
+        <label>Register Number:</label><br>
+        <input type="text" name="register_number" value="{{ deal[5] or '' }}"><br><br>
+
+         <label>Bank:</label><br>
+        <input type="text" name="bank" value="{{ deal[6] or ''}}"><br><br>
+
+         <label>Account Number:</label><br>
+        <input type="text" name="account_number" value="{{ deal[7] or ''}}"><br><br>
+
+         <label>Guarantor:</label><br>
+        <input type="text" name="guarantor" value="{{ deal[8] or ''}}"><br><br>
+
+
+        <label>Start Date:</label><br>
+        <input type="date" name="start_date" value="{{ deal[11] or ''}}"><br><br>
+
+        <label>End Date:</label><br>
+        <input type="date" name="end_date" value="{{ deal[12] or ''}}"><br><br>
+
+        <label>Check Book Received:</label>
+        <select name="check_book_received" required>
+        <option value="1" {{ 'selected' if deal[9] == 1 else '' }}>Yes</option>
+        <option value="0" {{ 'selected' if deal[9] == 0 else '' }}>No</option>
+        </select>
+
+        <label>ATM Card:</label>
+        <select name="atm_card" required>
+        <option value="1" {{ 'selected' if deal[10] == 1 else '' }}>Yes</option>
+         <option value="0" {{ 'selected' if deal[10] == 0 else '' }}>No</option>
+        </select>
+
+        <label>Meeting Summary / Notes:</label><br>
+        <textarea name="meeting_summary" rows="4" cols="50">{{ deal[13] or '' }}</textarea><br><br>
+
+        <button type="submit">Update Record</button>
+    </form>
+    <br>
+    <a href="/active">Back to Active Deals</a>
+</body>
+</html>

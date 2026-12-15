@@ -1,0 +1,261 @@
+:root {
+    --primary: #3d3d3d;
+    --primary-dark: #242424;
+    --accent: #a93226;
+    --accent-dark: #822a20;
+    --bg: #f4f6f8;
+    --card: #ffffff;
+    --text: #2b2b2b;
+    --border: #dfe3e8;
+    --red: #e57373;
+    --orange: #f4a460;
+    --yellow: #f6e27a;
+    --green: #81c995;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Navigation */
+nav.sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: var(--primary);
+    padding: 60px 0;
+    min-height: 100vh;
+}
+
+nav.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 12px 24px;
+}
+
+nav.sidebar a:hover, nav.sidebar a.active {
+    background: var(--primary-dark);
+}
+
+/* Main Container */
+.container {
+    flex: 1;
+    padding: 24px;
+    overflow-x: auto;
+}
+
+/* CRM Workspace Grid Layout (Side-by-side Form & Table) */
+.crm-workspace {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.workspace-table {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+/* Standard Forms */
+form {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    max-width: 800px;
+}
+
+form label, form input, form select, form textarea, form button {
+    grid-column: span 2;
+}
+
+.form-group-half {
+    grid-column: span 1;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 15px;
+    margin-top: 6px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-sizing: border-box;
+    background: #fff;
+}
+
+/* Buttons */
+button {
+    margin-top: 16px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover {
+    background: var(--accent-dark);
+}
+
+/* Tables (Strictly horizontal lines, zero vertical prison bars) */
+/* Clean Modern Tables with True Rounded Corners & Zero Bottom Lines */
+table {
+    width: 100%;
+    border-collapse: separate; /* Required for clean border-radius corners */
+    border-spacing: 0;
+    background: var(--card);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+th, td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    border-top: none;
+    border-left: none;
+    border-right: none;
+}
+
+th {
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+}
+
+/* Kill the border on the last row so it doesn't cut across the rounded bottom corners */
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background: #f0f4f7;
+}
+/* Toolbar */
+.toolbar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.toolbar input {
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    width: 220px;
+    margin-top: 0;
+}
+
+/* Badges & Alerts */
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.85em;
+    font-weight: 600;
+    color: #222;
+    white-space: nowrap;
+}
+
+/* Centered Login Page Styling */
+body.login-body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Background image with a semi-transparent dark overlay gradient */
+    background: linear-gradient(rgba(36, 36, 36, 0.75), rgba(36, 36, 36, 0.85)),
+                url("img/bg.jpg") no-repeat center center fixed;
+    background-size: cover;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+}
+
+.login-card {
+    background: rgba(255, 255, 255, 0.95); /* Slight transparency for a sleek look */
+    backdrop-filter: blur(10px);
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+.login-logo img {
+    max-width: 180px;
+    margin-bottom: 20px;
+}
+
+.login-card h2 {
+    margin-top: 0;
+    color: var(--primary-dark);
+    font-size: 1.5em;
+}
+
+/* Specific form adjustments for the login card */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+    max-width: 100%;
+    gap: 0;
+}
+
+.login-form label {
+    text-align: left;
+    margin-top: 14px;
+    font-size: 0.9em;
+    color: var(--text);
+}
+
+.login-form input {
+    margin-top: 6px;
+    margin-bottom: 4px;
+}
+
+.badge-red { background: var(--red); }
+.badge-orange { background: var(--orange); }
+.badge-yellow { background: var(--yellow); }
+.badge-green { background: var(--green); }
+
+.flash-error { color: var(--accent); font-weight: 600; }
+.flash-success { color: var(--green); font-weight: 600; }

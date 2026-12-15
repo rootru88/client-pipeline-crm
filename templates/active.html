@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Active Deals</title>
+</head>
+<body>
+
+<nav class="sidebar">
+    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Glowmax International" style="width: 100%; padding: 16px; box-sizing: border-box;">
+    <a href="/dashboard">Dashboard</a>
+    <a href="/">Potential</a>
+    <a href="/active">Active</a>
+    <a href="/lapsed_rejected">Lapsed/Rejected</a>
+    <a href="/investors">Investors</a>
+    <a href="/closed">Completed</a>
+</nav>
+<div class="container">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="Search here..." style="width: 300px; margin-top: 0; padding: 10px; font-size: 14px;">
+        <a href="/export/active" style="text-decoration: none;"><button type="button" style="margin-top: 0;">Download CSV</button></a>
+    </div>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Investment</th>
+        <th>%</th>
+        <th>Register Number</th>
+        <th>Bank</th>
+        <th>Account Number</th>
+        <th>Guarantor</th>
+        <th>Cheque Book</th>
+        <th>Atm Card</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+        <th>Days left</th>
+        <th>Action</th>
+    </tr>
+
+    {% for row in clients %}
+    {% set days = row[13] %}
+    {% set bg_color = '#ffffff' %}
+    {% if days is not none %}
+    {% if days <= 0 %}
+        {% set bg_color = '#ffcccc' %}
+    {% elif days <= 5 %}
+        {% set bg_color = '#ffe5b4' %}
+    {% elif days <= 15 %}
+        {% set bg_color = '#ffffe0' %}
+    {% else %}
+        {% set bg_color = '#e2f0d9' %}
+    {% endif %}
+    {% endif %}
+    <tr style="background-color: {{ bg_color }};">
+        <td><a href="/deal/{{ row[0] }}">{{ row[0] }}</a></td>
+        <td><a href="/deal/{{ row[0] }}">{{ row[1] }}</a></td>
+        <td>{{ row[2] }}</td>
+        <td>{{ row[3] }}</td>
+        <td>{{ row[4] }}</td>
+        <td>{{ row[5] or '' }}</td>
+        <td>{{ row[6] or ''}}</td>
+        <td>{{ row[7] or ''}}</td>
+        <td>{{ row[8] or ''}}</td>
+        <td>{{ 'Yes' if row[9] else 'No' }}</td>
+        <td>{{ 'Yes' if row[10] else 'No' }}</td>
+        <td>{{ row[11] }}</td>
+        <td>{{ row[12] }}</td>
+        <td>{% if days is not none %}
+            {% if days <= 0 %}<span class="badge badge-red">Overdue</span>
+            {% elif days <= 5 %}<span class="badge badge-orange">{{ days }} days</span>
+            {% elif days <= 15 %}<span class="badge badge-yellow">{{ days }} days</span>
+            {% else %}<span class="badge badge-green">{{ days }} days</span>
+            {% endif %}
+        {% else %}—{% endif %}</td>
+        </td>
+            <td>
+                <div style="display: flex; flex-direction: column; gap: 4px;">
+                    <a href="/edit/{{ row[0] }}">Edit</a>
+                    <a href="/deal/{{ row[0] }}">Details</a>
+                    <form action="/close/{{ row[0] }}" method="POST" onsubmit="return confirm('Are you sure you want to close this deal?');" style="display: inline; background-color: transparent; box-shadow: none; border-radius: 0; padding: 0; margin: 0; max-width: none;">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                        <button type="submit" style="background: none; border: none; color: #2c6e91; text-decoration: underline; cursor: pointer; padding: 0; margin: 0; font-weight: normal; text-align: left; font-size: inherit; font-family: inherit;">Mark Completed</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+    {% endfor %}
+
+</table>
+</body>
+<script>
+function filterTable() {
+    const input = document.getElementById("searchInput").value.toLowerCase();
+    const rows = document.querySelectorAll("table tr:not(:first-child)");
+    rows.forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(input) ? "" : "none";
+    });
+}
+</script>
+</html>

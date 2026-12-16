@@ -41,7 +41,7 @@ def get_db_connection():
         host="localhost",
         user=os.environ.get('DB_USER'),
         password=os.environ.get('DB_PASSWORD'),
-        database="glowmax"
+        database=""
     )
 
 def login_required(f):
